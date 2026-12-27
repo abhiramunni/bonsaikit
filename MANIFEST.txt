@@ -1,0 +1,24 @@
+BonsaiKit 1.0.0 — file manifest
+
+index.html	60048 bytes
+README.md	2629 bytes
+bonsaikit-hero.webp	75944 bytes
+bonsaikit-flatlay.webp	111710 bytes
+404.html	461 bytes
+CHANGELOG.md	276 bytes
+CONTRIBUTING.md	342 bytes
+FAQ.md	392 bytes
+GLOSSARY.md	343 bytes
+LICENSE	1069 bytes
+PRUNING.md	279 bytes
+REPOTTING.md	255 bytes
+SEASONS.md	325 bytes
+SOIL.md	337 bytes
+SPECIES.md	505 bytes
+TOOLS.md	247 bytes
+WATERING.md	364 bytes
+WIRING.md	267 bytes
+favicon.svg	422 bytes
+robots.txt	84 bytes
+sitemap.xml	227 bytes
+.nojekyll	0 bytes
