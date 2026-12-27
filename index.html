@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BonsaiKit — Small Tree, Patient Hands</title>
+<meta name="description" content="A calm bonsai companion: watering rhythm by species and pot, soil mixes weighed out, a season calendar, wire sizing, and a bench journal. No signup, works offline.">
+<meta property="og:title" content="BonsaiKit — Small Tree, Patient Hands">
+<meta property="og:description" content="Watering rhythm, soil mixes, season calendar and wire sizing for your bonsai bench.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="bonsaikit-hero.webp">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"BonsaiKit","applicationCategory":"LifestyleApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}</script>
+<style>
+:root{--paper:#f7f1e3;--paper2:#efe4cd;--ink:#2b1d12;--ink2:#5d4630;--bronze:#9a6a2f;--amber:#c98a2d;--terra:#b5562f;--gold:#d9a441;--sage:#6b7a4a;--card:#fffaf0;--line:#e2d2b2;--bad:#a63a2a;--good:#5c7038;--shadow:0 18px 44px rgba(59,38,16,.16)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(900px 500px at 85% -5%,rgba(217,164,65,.22),transparent 60%),radial-gradient(700px 500px at -10% 40%,rgba(181,86,47,.12),transparent 60%);pointer-events:none;z-index:0}
+h1,h2,h3,.serif{font-family:Fraunces,Georgia,serif}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
+/* intro */
+#intro{position:fixed;inset:0;z-index:90;background:linear-gradient(160deg,#241407,#3d2410 55%,#5a3418);color:#f7ecd4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;transition:opacity .7s,visibility .7s}
+#intro.gone{opacity:0;visibility:hidden}
+#intro .ring{width:118px;height:118px;border:2px solid rgba(217,164,65,.55);border-radius:50%;display:grid;place-items:center;animation:ringIn 1.4s cubic-bezier(.2,.9,.3,1.2) both}
+#intro svg{width:74px;height:74px}
+#intro .k{letter-spacing:.42em;font-size:11px;font-weight:700;color:var(--gold);animation:rise .9s .25s both}
+#intro h1{font-size:clamp(44px,9vw,84px);font-weight:900;line-height:.95;animation:rise .9s .45s both}
+#intro p{color:#e8d5ae;animation:rise .9s .65s both}
+#introBar{width:min(300px,70vw);height:4px;background:rgba(247,236,212,.22);border-radius:99px;overflow:hidden}
+#introFill{height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--gold));border-radius:99px}
+#intro small{color:#cdb284;animation:rise .9s .85s both}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes ringIn{from{opacity:0;transform:scale(.6) rotate(-14deg)}to{opacity:1;transform:none}}
+/* layout: left bench rail */
+.shell{position:relative;z-index:1;display:grid;grid-template-columns:232px 1fr;max-width:1320px;margin:0 auto;min-height:100vh}
+.rail{position:sticky;top:0;height:100vh;padding:26px 18px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:6px;background:linear-gradient(180deg,rgba(255,250,240,.75),rgba(239,228,205,.55));backdrop-filter:blur(8px)}
+.logo{display:flex;align-items:center;gap:11px;padding:4px 8px 18px}
+.logo .mark{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e9bd63,#9a6a2f);display:grid;place-items:center;color:#fff8ea;flex:none}
+.logo .mark svg{width:28px;height:28px}
+.logo b{font-family:Fraunces,serif;font-size:23px;display:block;line-height:1}
+.logo span{font-size:11px;letter-spacing:.18em;color:var(--bronze);font-weight:700}
+.rail a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;color:var(--ink2);text-decoration:none;font-weight:600;font-size:14.5px;transition:.25s}
+.rail a:hover{background:#fff6e2;color:var(--ink);transform:translateX(3px)}
+.rail a .n{margin-left:auto;background:var(--terra);color:#fff;font-size:11px;font-weight:800;border-radius:99px;padding:1px 8px}
+.rail .foot{margin-top:auto;font-size:12px;color:var(--ink2);padding:10px 8px;border-top:1px dashed var(--line)}
+main{padding:30px clamp(16px,3.4vw,44px) 70px;min-width:0}
+section{margin-top:44px;scroll-margin-top:22px}
+.eyebrow{letter-spacing:.3em;font-size:11px;font-weight:800;color:var(--terra);text-transform:uppercase}
+h2{font-size:clamp(27px,4vw,40px);font-weight:900;line-height:1.08;margin:6px 0 8px}
+.lede{color:var(--ink2);max-width:68ch}
+.help{background:#fdf3da;border:1px dashed #d9b96a;border-radius:14px;padding:12px 16px;font-size:14px;color:#6a4d1c;margin:16px 0}
+/* hero */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:stretch;margin-top:6px}
+.hero-copy{padding:clamp(8px,2vw,22px) 0}
+.hero h1{font-size:clamp(40px,6.2vw,72px);font-weight:900;line-height:.98;margin:10px 0 14px}
+.hero h1 em{font-style:normal;color:var(--terra)}
+.hero p{color:var(--ink2);font-size:17px;max-width:52ch}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow)}
+.stat b{font-family:Fraunces,serif;font-size:26px;display:block}
+.stat span{font-size:12px;color:var(--ink2);font-weight:600}
+.hero-photo{position:relative;border-radius:26px;overflow:hidden;min-height:420px;box-shadow:var(--shadow)}
+.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kenburns 26s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1) translateY(0)}to{transform:scale(1.14) translateY(-2.5%)}}
+.hero-tag{position:absolute;left:16px;right:16px;bottom:16px;background:rgba(36,20,7,.72);color:#f7ecd4;border-radius:16px;padding:14px 16px;backdrop-filter:blur(8px)}
+.hero-tag b{font-family:Fraunces,serif;font-size:18px}
+.hero-tag p{font-size:13px;color:#e8d5ae}
+.btn{background:linear-gradient(135deg,var(--terra),#8f3d1e);color:#fff7e8;border:0;border-radius:99px;padding:12px 22px;font-weight:700;box-shadow:0 10px 24px rgba(181,86,47,.35);transition:.25s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:#fff6e2;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.small{padding:8px 15px;font-size:13.5px}
+.btn.danger{background:#f7e3dc;color:var(--bad);box-shadow:none;border:1px solid #e5b8ab}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+/* season wheel */
+.wheel-wrap{display:grid;grid-template-columns:340px 1fr;gap:26px;align-items:center}
+#wheel{width:100%;max-width:340px;margin:0 auto;display:block}
+.seg{cursor:pointer;transition:.25s}
+.seg:hover{opacity:.82}
+.seg-label{font-size:10.5px;font-weight:800;fill:#4a3319;pointer-events:none}
+.taskline{display:flex;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);align-items:flex-start}
+.taskline:last-child{border:0}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;margin-top:5px}
+.pill{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.06em;padding:3px 10px;border-radius:99px;background:#f3e5c3;color:#7a5514}
+.pill.red{background:#f6ddd4;color:var(--bad)} .pill.green{background:#e4ead2;color:var(--good)} .pill.amber{background:#f7e8c4;color:#8a5d10}
+/* forms */
+label.f{display:block;font-size:13px;font-weight:700;color:var(--ink2);margin-bottom:12px}
+label.f input,label.f select,label.f textarea{display:block;width:100%;margin-top:5px;padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;background:#fffdf6;color:var(--ink)}
+input[type=range]{accent-color:var(--terra);width:100%}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.chip{border:1.5px solid var(--line);background:#fffdf6;border-radius:99px;padding:8px 15px;font-weight:700;font-size:13.5px;transition:.2s}
+.chip.on{background:var(--ink);color:#f7ecd4;border-color:var(--ink)}
+.big-num{font-family:Fraunces,serif;font-size:clamp(34px,5vw,52px);font-weight:900;line-height:1}
+.kv{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.kv:last-child{border:0}.kv b{text-align:right}
+.bar{height:14px;border-radius:99px;overflow:hidden;display:flex;background:#eadfc2;margin:12px 0}
+.bar i{display:block;height:100%;transition:width .6s cubic-bezier(.2,.9,.3,1)}
+/* bench cards */
+.tree{background:linear-gradient(160deg,#fffaf0,#f6ecd4);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.tree::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,var(--sage),var(--gold),var(--terra))}
+.tree h3{font-size:22px}
+.tree .meta{color:var(--ink2);font-size:13.5px}
+.ringbox{display:flex;align-items:center;gap:14px;margin:12px 0}
+.ringbox svg{flex:none}
+.species-card{cursor:pointer;transition:.25s}
+.species-card:hover{transform:translateY(-4px)}
+.species-card.on{border-color:var(--terra);box-shadow:0 18px 40px rgba(181,86,47,.25)}
+.check{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;background:#fffdf6;border:1px solid var(--line);border-radius:14px;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--sage);margin-top:2px;flex:none}
+.check.done span{text-decoration:line-through;color:var(--ink2)}
+details{background:#fffdf6;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+details summary{font-family:Fraunces,serif;font-weight:700;font-size:17px;cursor:pointer}
+details p{color:var(--ink2);margin-top:8px;font-size:14.5px}
+.entry{display:flex;gap:14px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.entry:last-child{border:0}
+.entry .when{flex:none;width:86px;font-size:12.5px;font-weight:800;color:var(--bronze)}
+.quiz-opt{display:block;width:100%;text-align:left;padding:13px 16px;border:1.5px solid var(--line);border-radius:14px;background:#fffdf6;font-weight:600;margin-top:9px;transition:.2s}
+.quiz-opt:hover{border-color:var(--amber)}
+.quiz-opt.right{background:#e4ead2;border-color:var(--good)}
+.quiz-opt.wrong{background:#f6ddd4;border-color:var(--bad)}
+.flatlay{border-radius:24px;overflow:hidden;position:relative;min-height:300px;box-shadow:var(--shadow)}
+.flatlay img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kenburns 30s ease-in-out infinite alternate}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:var(--ink);color:#f7ecd4;padding:13px 22px;border-radius:99px;font-weight:700;z-index:80;transition:.45s cubic-bezier(.2,.9,.3,1.2);box-shadow:var(--shadow);max-width:92vw;text-align:center}
+#toast.show{transform:translate(-50%,0)}
+#coach{position:fixed;inset:0;z-index:70;background:rgba(36,20,7,.55);display:none;place-items:center;padding:20px}
+#coach.show{display:grid}
+.coach-card{background:var(--card);border-radius:24px;padding:28px;max-width:440px;width:100%;box-shadow:var(--shadow);animation:rise .5s both}
+.coach-card h3{font-size:26px;margin:8px 0}
+.coach-dots{display:flex;gap:7px;margin:16px 0}
+.coach-dots i{width:26px;height:5px;border-radius:99px;background:var(--line)}
+.coach-dots i.on{background:var(--terra)}
+.reveal{opacity:0;transform:translateY(26px);transition:.8s cubic-bezier(.2,.9,.3,1)}
+.reveal.in{opacity:1;transform:none}
+footer{margin-top:60px;padding-top:24px;border-top:1px solid var(--line);color:var(--ink2);font-size:13.5px}
+@media(max-width:900px){
+.shell{grid-template-columns:1fr}
+.rail{position:sticky;top:0;height:auto;flex-direction:row;overflow-x:auto;align-items:center;padding:10px 12px;z-index:40;border-right:0;border-bottom:1px solid var(--line)}
+.logo{padding:0 8px 0 0}.logo span{display:none}.rail .foot{display:none}
+.rail a{white-space:nowrap;padding:8px 11px}
+.hero,.grid2,.wheel-wrap{grid-template-columns:1fr}
+.grid3{grid-template-columns:1fr}
+.stats{grid-template-columns:repeat(2,1fr)}
+.hero-photo{min-height:320px}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div id="intro" role="button" aria-label="Skip intro" tabindex="0">
+  <div class="ring"><svg viewBox="0 0 100 100" fill="none" stroke="#d9a441" stroke-width="3" stroke-linecap="round"><path d="M50 78 V46 M50 46 C38 40 30 30 32 18 M50 52 C62 46 70 36 68 24 M50 40 C46 30 48 20 56 12"/><ellipse cx="50" cy="84" rx="26" ry="7" fill="#b5562f" stroke="none"/><circle cx="32" cy="16" r="7" fill="#6b7a4a" stroke="none"/><circle cx="68" cy="22" r="8" fill="#6b7a4a" stroke="none"/><circle cx="57" cy="11" r="6" fill="#8a9a5b" stroke="none"/></svg></div>
+  <div class="k">SMALL TREE · PATIENT HANDS</div>
+  <h1>BonsaiKit</h1>
+  <p>Water, soil and seasons — worked out for your bench.</p>
+  <div id="introBar"><div id="introFill"></div></div>
+  <small>Tap anywhere to skip</small>
+</div>
+
+<div class="shell">
+<nav class="rail" aria-label="Sections">
+  <div class="logo"><div class="mark"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M50 78 V46 M50 46 C38 40 30 30 32 18 M50 52 C62 46 70 36 68 24"/><ellipse cx="50" cy="85" rx="27" ry="8" fill="currentColor" stroke="none"/></svg></div><div><b>BonsaiKit</b><span>BENCH COMPANION</span></div></div>
+  <a href="#bench">My bench <span class="n" id="navDue" hidden>0</span></a>
+  <a href="#water">Watering</a>
+  <a href="#soil">Soil mix</a>
+  <a href="#seasons">Season wheel</a>
+  <a href="#species">Species</a>
+  <a href="#wire">Wire sizer</a>
+  <a href="#journal">Journal</a>
+  <a href="#guides">Guides</a>
+  <div class="foot">Everything stays on this device. No signup, no cloud — just you and the trees.</div>
+</nav>
+
+<main>
+<header class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow">A calm bench companion</div>
+    <h1>Small tree.<br><em>Patient hands.</em></h1>
+    <p>Bonsai die from two things: thirst and guesswork. BonsaiKit works out your watering rhythm from species, pot and season, weighs your soil mix, and tells you what this month asks of each tree.</p>
+    <div class="row" style="margin-top:22px">
+      <a href="#bench"><button class="btn">See my bench</button></a>
+      <a href="#water"><button class="btn ghost">How much water?</button></a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="stTrees">0</b><span>trees on bench</span></div>
+      <div class="stat"><b id="stDue">0</b><span>need water today</span></div>
+      <div class="stat"><b>8</b><span>species profiles</span></div>
+      <div class="stat"><b id="stMonth">—</b><span>season right now</span></div>
+    </div>
+  </div>
+  <div class="hero-photo">
+    <img src="bonsaikit-hero.webp" alt="An old ficus bonsai in a terracotta pot at golden hour" onerror="this.style.display='none'">
+    <div class="hero-tag"><b id="heroTipTitle">Today on the bench</b><p id="heroTip">Check the soil with a fingertip before you water — dry on top, damp below means wait.</p></div>
+  </div>
+</header>
+
+<section id="bench" class="reveal">
+  <div class="eyebrow">My bench</div>
+  <h2>Your trees, and who is thirsty</h2>
+  <p class="lede">Each tree gets a watering rhythm from its species, pot size and the season. The ring shows how much of that rhythm is left. Mark a tree watered and the clock restarts.</p>
+  <div class="help"><strong>Plain words:</strong> a small pot in summer dries in a day; a big pot in winter can wait four. The app does that maths so you only have to look.</div>
+  <div id="treeGrid" class="grid3"></div>
+  <div class="card" style="margin-top:20px">
+    <h3 class="serif" style="font-size:22px;margin-bottom:6px">Add a tree to the bench</h3>
+    <p style="color:var(--ink2);font-size:14px;margin-bottom:16px">Name it something you will smile at. Everything else can be edited later by removing and re-adding.</p>
+    <div class="grid3">
+      <label class="f">Tree name<input id="tName" placeholder="e.g. Old Ficus by the window" maxlength="40"></label>
+      <label class="f">Species<select id="tSpecies"></select></label>
+      <label class="f">Pot diameter (cm)<input id="tPot" type="number" min="6" max="80" value="20"></label>
+      <label class="f">Age (years)<input id="tAge" type="number" min="0" max="200" value="5"></label>
+      <label class="f">Last watered<input id="tWatered" type="date"></label>
+      <label class="f">Last repotted<input id="tRepotted" type="date"></label>
+    </div>
+    <div class="row"><button class="btn" id="addTree">Add to bench</button>
+    <button class="btn ghost small" id="removeSamples">Remove sample trees</button>
+    <button class="btn ghost small" id="copySummary">Copy bench summary</button></div>
+  </div>
+</section>
+
+<section id="water" class="reveal">
+  <div class="eyebrow">Watering, worked out</div>
+  <h2>How much, how often</h2>
+  <p class="lede">Tell it the pot and the species. It estimates the soil volume, the water for one deep drink, and a rhythm for this season.</p>
+  <div class="grid2" style="margin-top:18px">
+    <div class="card">
+      <label class="f">Species<select id="wSpecies"></select></label>
+      <label class="f">Pot diameter — <span id="wDiaVal">20</span> cm<input id="wDia" type="range" min="8" max="60" value="20"></label>
+      <label class="f">Pot depth — <span id="wDepthVal">7</span> cm<input id="wDepth" type="range" min="3" max="25" value="7"></label>
+      <label class="f">Season<select id="wSeason"><option value="summer">Summer (Mar–Jun)</option><option value="monsoon">Monsoon (Jul–Sep)</option><option value="winter">Winter (Nov–Feb)</option><option value="spring">Spring (Feb–Mar)</option></select></label>
+      <label class="f">Where it lives<select id="wPlace"><option value="1">Outdoors, full sun</option><option value="1.35">Balcony, half shade</option><option value="1.7">Indoors near a window</option></select></label>
+      <div class="help" style="margin-bottom:0">Worked example: a 20 cm × 7 cm pot holds about 1.9 litres of soil, so one deep drink is roughly 470 ml — poured slowly until it runs from the drainage holes.</div>
+    </div>
+    <div class="card" aria-live="polite">
+      <div class="eyebrow">One deep drink</div>
+      <div class="big-num" id="wDrink">—</div>
+      <p id="wVerdict" style="color:var(--ink2);margin:10px 0 14px"></p>
+      <div class="kv"><span>Soil in the pot</span><b id="wSoil">—</b></div>
+      <div class="kv"><span>Watering rhythm</span><b id="wRhythm">—</b></div>
+      <div class="kv"><span>Water per week</span><b id="wWeek">—</b></div>
+      <div class="kv"><span>Water per month</span><b id="wMonth">—</b></div>
+      <div class="kv"><span>Fingertip test</span><b id="wTest">—</b></div>
+    </div>
+  </div>
+</section>
+
+<section id="soil" class="reveal">
+  <div class="eyebrow">Soil mix, weighed out</div>
+  <h2>Mix it once, mix it right</h2>
+  <p class="lede">Bonsai soil is mostly gravel that holds a little water. Pick a recipe, say how much you need, and get litres, kilos and a rough rupee cost for the shopping list.</p>
+  <div class="chips" id="mixChips"></div>
+  <div class="grid2">
+    <div class="card">
+      <label class="f">Total mix needed — <span id="mixTotalVal">5</span> litres<input id="mixTotal" type="range" min="1" max="40" value="5"></label>
+      <label class="f">Akadama price (₹ per litre)<input id="priceAkadama" type="number" min="0" value="180"></label>
+      <label class="f">Pumice / perlite price (₹ per litre)<input id="pricePumice" type="number" min="0" value="60"></label>
+      <label class="f">Lava / grit price (₹ per litre)<input id="priceLava" type="number" min="0" value="45"></label>
+      <label class="f">Compost / cocopeat price (₹ per litre)<input id="priceCompost" type="number" min="0" value="25"></label>
+      <button class="btn ghost small" id="copyMix">Copy shopping list</button>
+    </div>
+    <div class="card" aria-live="polite">
+      <div class="bar" id="mixBar"></div>
+      <div id="mixRows"></div>
+      <div class="kv" style="border-top:2px solid var(--line);margin-top:6px;padding-top:14px"><span><strong>Total cost</strong></span><b id="mixCost">—</b></div>
+      <p id="mixNote" style="color:var(--ink2);font-size:14px;margin-top:10px"></p>
+    </div>
+  </div>
+</section>
+
+<section id="seasons" class="reveal">
+  <div class="eyebrow">The season wheel</div>
+  <h2>What this month asks of you</h2>
+  <p class="lede">Tap any month on the wheel. Pruning, repotting, wiring and feeding each have their season — doing them in the wrong month is how good trees sulk.</p>
+  <div class="card wheel-wrap" style="margin-top:18px">
+    <svg id="wheel" viewBox="0 0 320 320" role="group" aria-label="Month wheel"></svg>
+    <div>
+      <div class="row"><h3 class="serif" id="monthTitle" style="font-size:28px">—</h3><span class="pill" id="monthSeason">—</span></div>
+      <label class="f" style="margin-top:12px">For species<select id="seasonSpecies"></select></label>
+      <div id="monthTasks"></div>
+    </div>
+  </div>
+</section>
+
+<section id="species" class="reveal">
+  <div class="eyebrow">Species library</div>
+  <h2>Eight forgiving favourites</h2>
+  <p class="lede">Chosen for Indian balconies and windowsills. Tap a card to load it into the watering and season tools.</p>
+  <div class="chips" id="speciesFilter">
+    <button class="chip on" data-f="all">All eight</button>
+    <button class="chip" data-f="easy">Easy for beginners</button>
+    <button class="chip" data-f="indoor">Tolerates indoors</button>
+    <button class="chip" data-f="flower">Flowers or fruit</button>
+  </div>
+  <div class="grid3" id="speciesGrid"></div>
+</section>
+
+<section id="wire" class="reveal">
+  <div class="eyebrow">Wire sizer</div>
+  <h2>Wire thick enough to hold, thin enough to forgive</h2>
+  <div class="grid2" style="margin-top:18px">
+    <div class="card">
+      <label class="f">Branch thickness — <span id="wireBranchVal">9</span> mm<input id="wireBranch" type="range" min="2" max="40" value="9"></label>
+      <label class="f">Branch length — <span id="wireLenVal">25</span> cm<input id="wireLen" type="range" min="5" max="120" value="25"></label>
+      <label class="f">How hard will you bend it?<select id="wireBend"><option value="1">Gentle curve</option><option value="1.25" selected>A clear new direction</option><option value="1.5">A dramatic bend</option></select></label>
+      <div class="help" style="margin-bottom:0">The old rule: wire about one-third the thickness of the branch. A 9 mm branch wants roughly 3 mm wire.</div>
+    </div>
+    <div class="card" aria-live="polite">
+      <div class="eyebrow">Use wire of</div>
+      <div class="big-num" id="wireSize">—</div>
+      <p id="wireVerdict" style="color:var(--ink2);margin:10px 0 14px"></p>
+      <div class="kv"><span>Cut this length</span><b id="wireCut">—</b></div>
+      <div class="kv"><span>Check for bite-in</span><b id="wireCheck">—</b></div>
+      <div class="kv"><span>Remove by</span><b id="wireRemove">—</b></div>
+    </div>
+  </div>
+</section>
+
+<section id="journal" class="reveal">
+  <div class="eyebrow">Bench journal</div>
+  <h2>Small notes, long memory</h2>
+  <div class="grid2" style="margin-top:18px">
+    <div class="card">
+      <h3 class="serif" style="font-size:21px;margin-bottom:12px">This week's gentle round</h3>
+      <div id="weekChecks" style="display:grid;gap:9px"></div>
+      <p style="color:var(--ink2);font-size:13.5px;margin-top:12px" id="weekSummary"></p>
+      <div class="flatlay" style="margin-top:18px;min-height:240px"><img src="bonsaikit-flatlay.webp" alt="Bonsai tools, copper wire and akadama laid out on linen" onerror="this.style.display='none'"></div>
+    </div>
+    <div class="card">
+      <h3 class="serif" style="font-size:21px;margin-bottom:12px">Journal</h3>
+      <div class="grid2" style="gap:12px">
+        <label class="f">Tree<select id="jTree"></select></label>
+        <label class="f">What happened<select id="jKind"><option>Watered deeply</option><option>Pruned</option><option>Wired a branch</option><option>Repotted</option><option>Fed</option><option>New growth spotted</option><option>Something looks wrong</option></select></label>
+      </div>
+      <label class="f">Note (optional)<textarea id="jNote" rows="2" maxlength="180" placeholder="e.g. New leaves at every tip after the rain"></textarea></label>
+      <button class="btn" id="addJournal">Add journal entry</button>
+      <div id="journalList" style="margin-top:16px"></div>
+    </div>
+  </div>
+</section>
+
+<section id="quiz" class="reveal">
+  <div class="eyebrow">A quiet quiz</div>
+  <h2>Six questions before the kettle boils</h2>
+  <div class="card" style="margin-top:18px;max-width:760px">
+    <div class="row" style="justify-content:space-between"><span class="pill" id="quizProgress">Question 1 of 6</span><span class="pill green" id="quizBest">Best: —</span></div>
+    <h3 class="serif" id="quizQ" style="font-size:23px;margin:16px 0 6px"></h3>
+    <div id="quizOpts"></div>
+    <p id="quizWhy" style="color:var(--ink2);margin-top:14px;min-height:24px"></p>
+    <div class="row"><button class="btn" id="quizNext" hidden>Next question</button><button class="btn ghost" id="quizRestart" hidden>Play again</button></div>
+  </div>
+</section>
+
+<section id="guides" class="reveal">
+  <div class="eyebrow">Guides in plain words</div>
+  <h2>Read one, then go look at your tree</h2>
+  <div class="grid2" id="guideGrid" style="margin-top:18px"></div>
+  <div class="card" style="margin-top:22px">
+    <h3 class="serif" style="font-size:21px">Your data</h3>
+    <p style="color:var(--ink2);font-size:14.5px;margin:8px 0 14px">Trees, journal, checklist and quiz best live only in this browser (localStorage). Erasing removes everything and brings back the two sample trees.</p>
+    <button class="btn danger" id="eraseAll">Erase everything</button>
+  </div>
+</section>
+
+<footer>
+  BonsaiKit — a single-file companion. Rhythms and recipes are honest starting points, not laws: your fingertip in the soil always outranks any app. Built with patience, 2026.
+</footer>
+</main>
+</div>
+
+<div id="coach" role="dialog" aria-modal="true" aria-label="Quick tour">
+  <div class="coach-card">
+    <div class="eyebrow" id="coachStep">Step 1 of 3</div>
+    <h3 id="coachTitle"></h3>
+    <p id="coachBody" style="color:var(--ink2)"></p>
+    <div class="coach-dots" id="coachDots"><i class="on"></i><i></i><i></i></div>
+    <div class="row"><button class="btn" id="coachNext">Next</button><button class="btn ghost" id="coachSkip">Skip tour</button></div>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+<script>
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var KEY='bonsaikit_v1';
+var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+var SPECIES=[
+{id:'ficus',name:'Ficus retusa',latin:'Ficus microcarpa',water:2,sun:'Bright light, some direct sun',easy:true,indoor:true,flower:false,repot:2,prune:[1,2,5,6],feed:[2,3,4,6,7,8,9],wire:[1,2,5,6],note:'The forgiving classic. Aerial roots, glossy leaves, and it shrugs off a missed watering better than most.'},
+{id:'juniper',name:'Juniper',latin:'Juniperus procumbens',water:2.5,sun:'Full sun, outdoors only',easy:false,indoor:false,flower:false,repot:3,prune:[3,4,9,10],feed:[3,4,5,8,9],wire:[9,10,11,0,1],note:'Never an indoor tree. Pinch new tips with fingers, never scissors, or the foliage browns.'},
+{id:'jade',name:'Dwarf jade',latin:'Portulacaria afra',water:4,sun:'Full sun to bright window',easy:true,indoor:true,flower:false,repot:2,prune:[2,3,4,8,9],feed:[3,4,5,6,7,8],wire:[3,4,8,9],note:'A succulent in disguise. Stores water in its leaves, so err on the dry side.'},
+{id:'bougainvillea',name:'Bougainvillea',latin:'Bougainvillea glabra',water:2,sun:'Blazing full sun',easy:true,indoor:false,flower:true,repot:2,prune:[1,2,5,6],feed:[1,2,3,7,8,9],wire:[1,2,5,6],note:'Flowers hardest when slightly thirsty and root-bound. Handle roots gently — they resent disturbance.'},
+{id:'tamarind',name:'Tamarind',latin:'Tamarindus indica',water:2,sun:'Full sun, warm spot',easy:false,indoor:false,flower:true,repot:2,prune:[2,3,6],feed:[2,3,4,5,6,7],wire:[2,3,6],note:'Feathery leaves that fold at night. Slow, stately, and very Indian — a tree with patience built in.'},
+{id:'elm',name:'Chinese elm',latin:'Ulmus parvifolia',water:1.8,sun:'Sun to half shade',easy:true,indoor:true,flower:false,repot:2,prune:[2,3,4,5,6,7,8],feed:[2,3,4,5,6,7,8,9],wire:[2,3,7,8],note:'Tiny serrated leaves and bark that flakes like old parchment. Grows fast, forgives faster.'},
+{id:'adenium',name:'Adenium',latin:'Adenium obesum',water:5,sun:'Full sun, keep dry in winter',easy:true,indoor:true,flower:true,repot:2,prune:[2,3],feed:[3,4,5,6,7,8],wire:[3,4],note:'The desert rose. A fat caudex trunk stores water for weeks; winter wet feet are its only real enemy.'},
+{id:'serissa',name:'Serissa',latin:'Serissa foetida',water:1.5,sun:'Bright, half shade',easy:false,indoor:true,flower:true,repot:1,prune:[2,3,4,5,6,7,8,9],feed:[2,3,4,5,6,7,8,9],wire:[3,4,8],note:'A thousand tiny white stars when happy — and a drama queen when moved. Pick a spot and keep it there.'}
+];
+var MIXES=[
+{id:'classic',name:'Classic all-rounder',parts:{Akadama:50,Pumice:25,Lava:25,Compost:0},note:'The standard bonsai recipe. Drains in seconds, holds just enough water, roots breathe.'},
+{id:'ficus',name:'Thirsty tropical',parts:{Akadama:40,Pumice:20,Lava:15,Compost:25},note:'For ficus, elm and serissa that drink daily in summer. The compost holds moisture between waterings.'},
+{id:'dry',name:'Dry & gritty',parts:{Akadama:25,Pumice:35,Lava:35,Compost:5},note:'For jade and adenium. Water runs straight through — exactly what desert roots want.'},
+{id:'budget',name:'Balcony budget',parts:{Akadama:0,Pumice:40,Lava:35,Compost:25},note:'No imported akadama. Pumice or perlite, brick grit or lava, and good compost — a fine Indian balcony mix.'}
+];
+var DENSITY={Akadama:0.75,Pumice:0.45,Lava:0.85,Compost:0.4};
+var GUIDES=[
+{t:'The fingertip test beats every schedule',b:'Push a fingertip or a wooden chopstick 2 cm into the soil. If it comes out clean and dry, water deeply. If damp soil clings, wait a day. Schedules in this app are a rhythm to start from — the soil itself has the final word.'},
+{t:'Water like rain, not like a tap',b:'Use a can with a fine rose, or a bottle with holes in the cap. Pour slowly over the whole surface until water runs freely from the drainage holes, wait five minutes, then water once more. Two passes wet the whole root ball; one fast pour runs down the sides.'},
+{t:'Why bonsai soil looks like gravel',b:'Garden soil compacts into a brick in a shallow pot and roots suffocate. Gritty mixes stay open for years: water drains, air enters, and fine feeder roots — the ones that actually drink — grow everywhere.'},
+{t:'Prune for shape, pinch for density',b:'Cut long shoots back to two or three leaves and the tree answers with two new shoots. Repeat through the growing season and pads fill in. Always cut just above a leaf pointing the way you want growth to go.'},
+{t:'Repotting is a haircut for roots',b:'Every one to three years, in late winter or early spring, lift the tree, comb out the outer roots, trim about a third, and settle it back into fresh mix. Water well, shade for two weeks, and do not feed until new growth shows.'},
+{t:'Wire with respect, remove with suspicion',b:'Wrap wire at a steady 45 degrees, snug but never strangling. Then check every few weeks: the moment wire starts to sink into bark, cut it off in pieces — never unwind, which tears branches. Scars from forgotten wire last for years.'}
+];
+var QUIZ=[
+{q:'Your ficus soil is dry on top but damp 2 cm down. What do you do?',o:['Water deeply right now','Wait and check tomorrow','Mist the leaves only'],a:1,why:'Damp below means the roots still have water. Waiting a day prevents the slow rot that kills more bonsai than thirst.'},
+{q:'Why is bonsai soil mostly grit?',o:['It looks traditional','It drains fast and lets roots breathe','It is cheaper than soil'],a:1,why:'Shallow pots compact garden soil into brick. Grit stays open, so water drains and air reaches the roots.'},
+{q:'Wire should be roughly how thick, compared with the branch?',o:['The same thickness','One-third the thickness','Twice the thickness'],a:1,why:'One-third is the old rule: strong enough to hold the bend, gentle enough not to scar.'},
+{q:'A juniper looks pale indoors by a bright window. The likely fix?',o:['More fertiliser','Move it outdoors into full sun','Water it twice a day'],a:1,why:'Junipers are outdoor trees. No windowsill gives them the sun and cold rest they need.'},
+{q:'When is the kindest time to repot most species?',o:['High summer','Late winter to early spring, as buds swell','Mid-monsoon'],a:1,why:'Roots heal and regrow as spring growth starts, so the tree recovers in weeks instead of months.'},
+{q:'Wire is starting to sink into the bark. You should…',o:['Leave it — scars add character','Unwind it carefully','Cut it off in small pieces'],a:2,why:'Cutting in pieces frees the branch without twisting it. Unwinding tears bark and buds.'}
+];
+var WEEK=['Fingertip-test every tree before watering','Turn each pot a quarter-turn toward the light','Pinch or trim shoots that broke the silhouette','Check wire for the first sign of bite-in','Clear fallen leaves from the soil surface','Look under leaves for scale, mites or sooty mould'];
+function today(){var d=new Date();d.setHours(0,0,0,0);return d}
+function iso(d){return d.toISOString().slice(0,10)}
+function daysAgo(n){var d=today();d.setDate(d.getDate()-n);return iso(d)}
+function parseDay(s){if(!s)return null;var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+function seasonOf(month){if(month>=2&&month<=5)return'summer';if(month>=6&&month<=8)return'monsoon';if(month===1)return'spring';return'winter'}
+function seasonLabel(s){return{summer:'Summer',monsoon:'Monsoon',winter:'Winter',spring:'Spring'}[s]}
+function seasonFactor(s){return{summer:0.65,monsoon:0.9,spring:0.85,winter:1.5}[s]}
+function speciesById(id){for(var i=0;i<SPECIES.length;i++)if(SPECIES[i].id===id)return SPECIES[i];return SPECIES[0]}
+function rhythmDays(sp,potCm,season,placeFactor){
+  var potFactor=Math.sqrt(Math.max(potCm,6)/20);
+  var d=sp.water*potFactor*seasonFactor(season)*(placeFactor||1);
+  return Math.max(0.5,Math.round(d*2)/2);
+}
+function soilLitres(dia,depth){return Math.PI*Math.pow(dia/2,2)*depth/1000*0.85}
+function fmtDate(d){return d.getDate()+' '+MONTHS[d.getMonth()].slice(0,3)}
+var state;
+function seed(){return{samples:true,trees:[
+ {id:'s1',name:'Old Ficus by the window',species:'ficus',pot:24,age:9,watered:daysAgo(1),repotted:daysAgo(300),sample:true},
+ {id:'s2',name:'Little Jade',species:'jade',pot:14,age:3,watered:daysAgo(5),repotted:daysAgo(500),sample:true}
+],journal:[{tree:'Old Ficus by the window',kind:'New growth spotted',note:'Aerial roots reaching for the soil after the humid week.',date:daysAgo(2)}],week:{},quizBest:null,seen:false}}
+function load(){try{var raw=localStorage.getItem(KEY);if(raw){state=JSON.parse(raw);return}}catch(e){}state=seed();save()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+var toastTimer;
+function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show')},3200)}
+function copyText(text,msg){
+  function done(){toast(msg)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback()})}else fallback();
+  function fallback(){var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();done()}
+}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+/* bench */
+function treeStatus(t){
+  var sp=speciesById(t.species),season=seasonOf(today().getMonth());
+  var rhythm=rhythmDays(sp,t.pot,season,1);
+  var last=parseDay(t.watered)||today();
+  var elapsed=Math.round((today()-last)/86400000);
+  var left=rhythm-elapsed;
+  var repotDue=null;
+  if(t.repotted){var rd=parseDay(t.repotted);rd.setFullYear(rd.getFullYear()+sp.repot);repotDue=rd}
+  return{sp:sp,rhythm:rhythm,elapsed:elapsed,left:left,repotDue:repotDue};
+}
+function ringSVG(frac,color){
+  var r=26,c=2*Math.PI*r,off=c*(1-Math.max(0,Math.min(1,frac)));
+  return '<svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="'+r+'" fill="none" stroke="#eadfc2" stroke-width="7"/><circle cx="32" cy="32" r="'+r+'" fill="none" stroke="'+color+'" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'" transform="rotate(-90 32 32)"/></svg>';
+}
+function renderBench(){
+  var grid=$('treeGrid');grid.innerHTML='';
+  var due=0;
+  if(!state.trees.length){grid.innerHTML='<div class="card"><h3 class="serif">The bench is empty</h3><p style="color:var(--ink2)">Add your first tree below — a ficus or dwarf jade is a kind beginning.</p></div>'}
+  state.trees.forEach(function(t){
+    var st=treeStatus(t);
+    var status,cls,color;
+    if(st.left<0){status='Thirsty — '+Math.abs(st.left)+' day'+(Math.abs(st.left)===1?'':'s')+' overdue';cls='red';color='#a63a2a';due++}
+    else if(st.left===0){status='Water today';cls='amber';color='#c98a2d';due++}
+    else{status='Happy — water in '+st.left+' day'+(st.left===1?'':'s');cls='green';color='#5c7038'}
+    var frac=st.rhythm?st.left/st.rhythm:0;
+    var repotLine=st.repotDue?('Repot by '+fmtDate(st.repotDue)+' '+st.repotDue.getFullYear()+(st.repotDue<today()?' — overdue':'')):'Repot date unknown';
+    var card=document.createElement('div');card.className='tree';
+    card.innerHTML='<div class="row" style="justify-content:space-between"><h3>'+esc(t.name)+'</h3><span class="pill '+cls+'">'+status+'</span></div>'+
+      '<div class="meta">'+esc(st.sp.name)+' · <em>'+esc(st.sp.latin)+'</em><br>'+t.age+' years old · '+t.pot+' cm pot · rhythm every '+st.rhythm+' days this season</div>'+
+      '<div class="ringbox">'+ringSVG(frac,color)+'<div style="font-size:13.5px;color:var(--ink2)">Last watered <strong>'+st.elapsed+' day'+(st.elapsed===1?'':'s')+' ago</strong><br>'+repotLine+'<br>'+esc(st.sp.sun)+'</div></div>'+
+      '<div class="row"><button class="btn small" data-act="water" data-id="'+t.id+'">Watered today</button>'+
+      '<button class="btn ghost small" data-act="repot" data-id="'+t.id+'">Repotted</button>'+
+      '<button class="btn danger small" data-act="remove" data-id="'+t.id+'">Remove</button></div>';
+    grid.appendChild(card);
+  });
+  $('stTrees').textContent=state.trees.length;
+  $('stDue').textContent=due;
+  var nav=$('navDue');nav.textContent=due;nav.hidden=due===0;
+  var sel=$('jTree');sel.innerHTML='';
+  state.trees.forEach(function(t){var o=document.createElement('option');o.textContent=t.name;sel.appendChild(o)});
+  if(!state.trees.length){var o2=document.createElement('option');o2.textContent='(no trees yet)';sel.appendChild(o2)}
+  var tip=$('heroTip');
+  if(due>0)tip.textContent=due+' tree'+(due===1?' is':'s are')+' asking for water today. Fingertip-test first, then water slowly, twice.';
+  else if(state.trees.length)tip.textContent='Nobody is thirsty today. A quarter-turn toward the light keeps growth even on all sides.';
+}
+$('treeGrid').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-act]');if(!b)return;
+  var t=null;state.trees.forEach(function(x){if(x.id===b.dataset.id)t=x});if(!t)return;
+  if(b.dataset.act==='water'){t.watered=iso(today());toast(t.name+' watered. The rhythm restarts.')}
+  if(b.dataset.act==='repot'){t.repotted=iso(today());toast(t.name+' repotted. Shade it for two weeks.')}
+  if(b.dataset.act==='remove'){state.trees=state.trees.filter(function(x){return x.id!==t.id});toast(t.name+' removed from the bench.')}
+  save();renderBench();
+});
+$('addTree').addEventListener('click',function(){
+  var name=$('tName').value.trim();
+  if(!name){toast('Give the tree a name first.');$('tName').focus();return}
+  state.trees.push({id:'t'+Date.now(),name:name,species:$('tSpecies').value,pot:Math.max(6,Math.min(80,+$('tPot').value||20)),age:Math.max(0,+$('tAge').value||0),watered:$('tWatered').value||iso(today()),repotted:$('tRepotted').value||''});
+  $('tName').value='';save();renderBench();toast(name+' joined the bench.');
+});
+$('removeSamples').addEventListener('click',function(){
+  var before=state.trees.length;
+  state.trees=state.trees.filter(function(t){return!t.sample});state.samples=false;save();renderBench();
+  toast(before>state.trees.length?'Sample trees removed. The bench is yours.':'No sample trees left to remove.');
+});
+$('copySummary').addEventListener('click',function(){
+  var lines=['My bonsai bench — '+fmtDate(today())+' '+today().getFullYear()];
+  state.trees.forEach(function(t){var st=treeStatus(t);lines.push('- '+t.name+' ('+st.sp.name+', '+t.pot+' cm pot): water every '+st.rhythm+' days, last watered '+st.elapsed+' day(s) ago'+(st.left<=0?' — DUE NOW':', next in '+st.left+' day(s)'))});
+  if(!state.trees.length)lines.push('(bench is empty)');
+  copyText(lines.join('\n'),'Bench summary copied.');
+});
+/* water calculator */
+function renderWater(){
+  var sp=speciesById($('wSpecies').value);
+  var dia=+$('wDia').value,depth=+$('wDepth').value;
+  $('wDiaVal').textContent=dia;$('wDepthVal').textContent=depth;
+  var soil=soilLitres(dia,depth);
+  var drink=Math.round(soil*1000*0.25/10)*10;
+  var rhythm=rhythmDays(sp,dia,$('wSeason').value,+$('wPlace').value);
+  $('wDrink').textContent='≈ '+drink+' ml';
+  $('wSoil').textContent=soil.toFixed(1)+' litres';
+  $('wRhythm').textContent='every '+rhythm+' day'+(rhythm===1?'':'s');
+  $('wWeek').textContent='≈ '+Math.round(drink*7/rhythm/10)*10+' ml';
+  $('wMonth').textContent='≈ '+(drink*30/rhythm/1000).toFixed(1)+' litres';
+  $('wTest').textContent=sp.water>=4?'Let it dry well between drinks':'Dry on top, damp below = wait';
+  $('wVerdict').textContent='For a '+sp.name+' in a '+dia+' cm pot this '+seasonLabel($('wSeason').value).toLowerCase()+', pour about '+drink+' ml slowly until it runs from the holes, rest five minutes, then repeat. Check again in '+rhythm+' day'+(rhythm===1?'':'s')+'.';
+}
+['wSpecies','wDia','wDepth','wSeason','wPlace'].forEach(function(id){$(id).addEventListener('input',renderWater);$(id).addEventListener('change',renderWater)});
+/* soil mix */
+var currentMix='classic';
+function renderMixChips(){
+  var box=$('mixChips');box.innerHTML='';
+  MIXES.forEach(function(m){var b=document.createElement('button');b.className='chip'+(m.id===currentMix?' on':'');b.textContent=m.name;b.dataset.mix=m.id;box.appendChild(b)});
+}
+$('mixChips').addEventListener('click',function(e){var b=e.target.closest('button[data-mix]');if(!b)return;currentMix=b.dataset.mix;renderMixChips();renderMix()});
+function mixData(){
+  var mix=MIXES.filter(function(m){return m.id===currentMix})[0];
+  var total=+$('mixTotal').value;
+  var prices={Akadama:+$('priceAkadama').value||0,Pumice:+$('pricePumice').value||0,Lava:+$('priceLava').value||0,Compost:+$('priceCompost').value||0};
+  var rows=[],cost=0;
+  Object.keys(mix.parts).forEach(function(k){
+    var pct=mix.parts[k];if(!pct)return;
+    var litres=total*pct/100,kg=litres*DENSITY[k],c=litres*prices[k];cost+=c;
+    rows.push({name:k,pct:pct,litres:litres,kg:kg,cost:c});
+  });
+  return{mix:mix,total:total,rows:rows,cost:cost};
+}
+var MIXCOLORS={Akadama:'#b5562f',Pumice:'#d9a441',Lava:'#5d4630',Compost:'#6b7a4a'};
+function renderMix(){
+  $('mixTotalVal').textContent=$('mixTotal').value;
+  var d=mixData();
+  $('mixBar').innerHTML=d.rows.map(function(r){return '<i style="width:'+r.pct+'%;background:'+MIXCOLORS[r.name]+'"></i>'}).join('');
+  $('mixRows').innerHTML=d.rows.map(function(r){
+    return '<div class="kv"><span><span class="dot" style="display:inline-block;background:'+MIXCOLORS[r.name]+';margin:0 7px 0 0"></span>'+r.name+' · '+r.pct+'%</span><b>'+r.litres.toFixed(1)+' L · '+r.kg.toFixed(1)+' kg · ₹'+Math.round(r.cost)+'</b></div>';
+  }).join('');
+  $('mixCost').textContent='₹'+Math.round(d.cost)+' for '+d.total+' litres';
+  $('mixNote').textContent=d.mix.note+' Sieve out dust finer than 2 mm — dust is what clogs drainage.';
+}
+['mixTotal','priceAkadama','pricePumice','priceLava','priceCompost'].forEach(function(id){$(id).addEventListener('input',renderMix)});
+$('copyMix').addEventListener('click',function(){
+  var d=mixData();
+  var lines=['Bonsai soil — '+d.mix.name+' ('+d.total+' litres)'];
+  d.rows.forEach(function(r){lines.push('- '+r.name+': '+r.litres.toFixed(1)+' L ('+r.kg.toFixed(1)+' kg) — ₹'+Math.round(r.cost))});
+  lines.push('Total ≈ ₹'+Math.round(d.cost));
+  copyText(lines.join('\n'),'Shopping list copied.');
+});
+/* season wheel */
+var currentMonth=today().getMonth();
+function buildWheel(){
+  var svg=$('wheel'),cx=160,cy=160,r1=74,r2=146,html='';
+  for(var m=0;m<12;m++){
+    var a0=(m*30-90)*Math.PI/180,a1=((m+1)*30-90)*Math.PI/180;
+    var x0=cx+r2*Math.cos(a0),y0=cy+r2*Math.sin(a0),x1=cx+r2*Math.cos(a1),y1=cy+r2*Math.sin(a1);
+    var x2=cx+r1*Math.cos(a1),y2=cy+r1*Math.sin(a1),x3=cx+r1*Math.cos(a0),y3=cy+r1*Math.sin(a0);
+    var season=seasonOf(m);
+    var fill={summer:'#e8b45a',monsoon:'#a8b07a',winter:'#cdbb96',spring:'#dfa04e'}[season];
+    var sel=m===currentMonth;
+    html+='<path class="seg" data-month="'+m+'" d="M'+x0.toFixed(1)+' '+y0.toFixed(1)+' A'+r2+' '+r2+' 0 0 1 '+x1.toFixed(1)+' '+y1.toFixed(1)+' L'+x2.toFixed(1)+' '+y2.toFixed(1)+' A'+r1+' '+r1+' 0 0 0 '+x3.toFixed(1)+' '+y3.toFixed(1)+' Z" fill="'+fill+'" stroke="#f7f1e3" stroke-width="3" opacity="'+(sel?1:0.62)+'"/>';
+    var am=((m+0.5)*30-90)*Math.PI/180,rm=(r1+r2)/2;
+    html+='<text class="seg-label" x="'+(cx+rm*Math.cos(am)).toFixed(1)+'" y="'+(cy+rm*Math.sin(am)+4).toFixed(1)+'" text-anchor="middle">'+MONTHS[m].slice(0,3).toUpperCase()+'</text>';
+    if(m===today().getMonth())html+='<circle cx="'+(cx+(r2+0)*Math.cos(am)).toFixed(1)+'" cy="'+(cy+(r2+0)*Math.sin(am)).toFixed(1)+'" r="0" fill="none"/>';
+  }
+  html+='<circle cx="160" cy="160" r="66" fill="#fffaf0" stroke="#e2d2b2"/><text x="160" y="152" text-anchor="middle" font-family="Fraunces,serif" font-size="21" font-weight="900" fill="#2b1d12">'+MONTHS[currentMonth].slice(0,3)+'</text><text x="160" y="174" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="2" fill="#9a6a2f">'+seasonLabel(seasonOf(currentMonth)).toUpperCase()+'</text>';
+  svg.innerHTML=html;
+}
+function monthTasks(m,sp){
+  var tasks=[];
+  var season=seasonOf(m);
+  tasks.push({c:'#c98a2d',t:'Watering',d:season==='summer'?'Check every morning; small pots may need an evening drink too.':season==='winter'?'Slow right down — cold, wet roots rot. Water only when the top is dry.':season==='monsoon'?'Rain does half the work. Watch drainage holes stay clear.':'Growth is waking up; keep evenly moist, never soggy.'});
+  if(sp.prune.indexOf(m)>=0)tasks.push({c:'#6b7a4a',t:'Prune & pinch',d:'A good month to trim '+sp.name+' shoots back to two or three leaves and refine the silhouette.'});
+  if(m===1||m===2)tasks.push({c:'#b5562f',t:'Repotting window',d:'Late winter to early spring is repotting season. '+sp.name+' wants fresh soil every '+sp.repot+' year'+(sp.repot===1?'':'s')+'.'});
+  if(sp.wire.indexOf(m)>=0)tasks.push({c:'#5d4630',t:'Wiring',d:'Branches are pliable now. Wire gently, then check monthly for bite-in.'});
+  if(sp.feed.indexOf(m)>=0)tasks.push({c:'#d9a441',t:'Feed',d:'Feed lightly every two weeks while growth is active. Half strength beats full strength, always.'});
+  else tasks.push({c:'#d9a441',t:'Rest from feeding',d:'No fertiliser this month — let the tree rest and harden its growth.'});
+  if(m===today().getMonth())tasks.push({c:'#a63a2a',t:'You are here',d:'This is the current month. The bench above already uses this season for its rhythms.'});
+  return tasks;
+}
+function renderSeason(){
+  buildWheel();
+  var sp=speciesById($('seasonSpecies').value);
+  $('monthTitle').textContent=MONTHS[currentMonth];
+  $('monthSeason').textContent=seasonLabel(seasonOf(currentMonth))+' · '+sp.name;
+  $('monthTasks').innerHTML=monthTasks(currentMonth,sp).map(function(t){
+    return '<div class="taskline"><span class="dot" style="background:'+t.c+'"></span><div><strong>'+t.t+'</strong><div style="color:var(--ink2);font-size:14px">'+t.d+'</div></div></div>';
+  }).join('');
+}
+$('wheel').addEventListener('click',function(e){var p=e.target.closest('[data-month]');if(!p)return;currentMonth=+p.dataset.month;renderSeason()});
+$('seasonSpecies').addEventListener('change',renderSeason);
+/* species */
+var speciesFilter='all';
+function renderSpecies(){
+  var grid=$('speciesGrid');grid.innerHTML='';
+  SPECIES.filter(function(sp){
+    if(speciesFilter==='easy')return sp.easy;
+    if(speciesFilter==='indoor')return sp.indoor;
+    if(speciesFilter==='flower')return sp.flower;
+    return true;
+  }).forEach(function(sp){
+    var card=document.createElement('div');card.className='card species-card'+($('wSpecies').value===sp.id?' on':'');
+    card.dataset.species=sp.id;card.tabIndex=0;card.setAttribute('role','button');
+    card.innerHTML='<div class="row" style="justify-content:space-between"><h3 class="serif" style="font-size:21px">'+sp.name+'</h3>'+(sp.easy?'<span class="pill green">Beginner kind</span>':'<span class="pill amber">Some experience</span>')+'</div>'+
+    '<div style="color:var(--bronze);font-style:italic;font-size:13.5px">'+sp.latin+'</div>'+
+    '<p style="color:var(--ink2);font-size:14px;margin:10px 0">'+sp.note+'</p>'+
+    '<div class="kv"><span>Water rhythm (20 cm pot)</span><b>every '+sp.water+' days</b></div>'+
+    '<div class="kv"><span>Light</span><b>'+sp.sun+'</b></div>'+
+    '<div class="kv"><span>Repot</span><b>every '+sp.repot+' year'+(sp.repot===1?'':'s')+'</b></div>'+
+    '<div class="kv"><span>Indoors?</span><b>'+(sp.indoor?'Tolerates a bright window':'Outdoors only')+'</b></div>';
+    grid.appendChild(card);
+  });
+}
+$('speciesGrid').addEventListener('click',function(e){
+  var c=e.target.closest('[data-species]');if(!c)return;
+  $('wSpecies').value=c.dataset.species;$('seasonSpecies').value=c.dataset.species;$('tSpecies').value=c.dataset.species;
+  renderWater();renderSeason();renderSpecies();
+  toast(speciesById(c.dataset.species).name+' loaded into the tools.');
+});
+$('speciesFilter').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-f]');if(!b)return;
+  speciesFilter=b.dataset.f;
+  Array.prototype.forEach.call($('speciesFilter').children,function(x){x.classList.toggle('on',x===b)});
+  renderSpecies();
+});
+/* wire */
+function renderWire(){
+  var branch=+$('wireBranch').value,len=+$('wireLen').value,bend=+$('wireBend').value;
+  $('wireBranchVal').textContent=branch;$('wireLenVal').textContent=len;
+  var raw=branch/3*bend;
+  var sizes=[1,1.5,2,2.5,3,3.5,4,4.5,5,6];
+  var pick=sizes[sizes.length-1];
+  for(var i=0;i<sizes.length;i++){if(sizes[i]>=raw){pick=sizes[i];break}}
+  var cut=Math.round(len*1.5+10);
+  $('wireSize').textContent=pick+' mm';
+  $('wireCut').textContent=cut+' cm (branch × 1.5 + anchor)';
+  var fast=branch<=6;
+  $('wireCheck').textContent=fast?'every 2 weeks — thin branches thicken fast':'every 4 weeks';
+  $('wireRemove').textContent=fast?'within 6–8 weeks':'within 3–4 months, sooner if it bites';
+  $('wireVerdict').textContent='A '+branch+' mm branch bent with '+(bend===1?'a gentle curve':bend===1.25?'a clear new direction':'a dramatic bend')+' wants about '+raw.toFixed(1)+' mm of wire, so reach for the '+pick+' mm coil. Anchor it around the trunk or a neighbouring branch first.';
+}
+['wireBranch','wireLen','wireBend'].forEach(function(id){$(id).addEventListener('input',renderWire);$(id).addEventListener('change',renderWire)});
+/* week checklist + journal */
+function weekKey(){var d=today();var day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return iso(d)}
+function renderWeek(){
+  var key=weekKey();
+  if(!state.week||state.week.key!==key)state.week={key:key,done:{}};
+  var box=$('weekChecks');box.innerHTML='';var done=0;
+  WEEK.forEach(function(item,i){
+    var lab=document.createElement('label');lab.className='check'+(state.week.done[i]?' done':'');
+    lab.innerHTML='<input type="checkbox" data-week="'+i+'"'+(state.week.done[i]?' checked':'')+'><span>'+item+'</span>';
+    if(state.week.done[i])done++;
+    box.appendChild(lab);
+  });
+  $('weekSummary').textContent=done+' of '+WEEK.length+' done this week'+(done===WEEK.length?' — the bench thanks you.':'. The list resets every Monday.');
+}
+$('weekChecks').addEventListener('change',function(e){
+  var c=e.target.closest('input[data-week]');if(!c)return;
+  state.week.done[c.dataset.week]=c.checked;save();renderWeek();
+  if(c.checked)toast('Done. Small rounds, kept weekly, make old trees.');
+});
+function renderJournal(){
+  var box=$('journalList');
+  if(!state.journal.length){box.innerHTML='<p style="color:var(--ink2)">No entries yet. The first note is the hardest; after that it is a habit.</p>';return}
+  box.innerHTML=state.journal.slice(0,12).map(function(j){
+    var d=parseDay(j.date);
+    return '<div class="entry"><div class="when">'+(d?fmtDate(d):'')+'</div><div><strong>'+esc(j.tree)+'</strong> — '+esc(j.kind)+(j.note?'<div style="color:var(--ink2);font-size:14px">'+esc(j.note)+'</div>':'')+'</div></div>';
+  }).join('');
+}
+$('addJournal').addEventListener('click',function(){
+  var tree=$('jTree').value;
+  if(!tree||tree.indexOf('no trees')>=0){toast('Add a tree to the bench first.');return}
+  state.journal.unshift({tree:tree,kind:$('jKind').value,note:$('jNote').value.trim(),date:iso(today())});
+  $('jNote').value='';save();renderJournal();toast('Journal entry saved.');
+});
+/* quiz */
+var quizIdx=0,quizScore=0,quizAnswered=false;
+function renderQuiz(){
+  $('quizBest').textContent='Best: '+(state.quizBest==null?'—':state.quizBest+' / '+QUIZ.length);
+  if(quizIdx>=QUIZ.length){
+    $('quizProgress').textContent='Finished';
+    $('quizQ').textContent='You scored '+quizScore+' of '+QUIZ.length+'.';
+    $('quizOpts').innerHTML='';
+    $('quizWhy').textContent=quizScore===QUIZ.length?'A bench master. Your trees are in patient hands.':quizScore>=4?'Steady hands. One guide below will fill the last gaps.':'Every master started exactly here. The guides below are short and kind.';
+    $('quizNext').hidden=true;$('quizRestart').hidden=false;
+    if(state.quizBest==null||quizScore>state.quizBest){state.quizBest=quizScore;save();$('quizBest').textContent='Best: '+state.quizBest+' / '+QUIZ.length}
+    return;
+  }
+  var q=QUIZ[quizIdx];quizAnswered=false;
+  $('quizProgress').textContent='Question '+(quizIdx+1)+' of '+QUIZ.length;
+  $('quizQ').textContent=q.q;
+  $('quizWhy').textContent='';
+  $('quizNext').hidden=true;$('quizRestart').hidden=true;
+  $('quizOpts').innerHTML=q.o.map(function(o,i){return '<button class="quiz-opt" data-opt="'+i+'">'+esc(o)+'</button>'}).join('');
+}
+$('quizOpts').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-opt]');if(!b||quizAnswered)return;
+  quizAnswered=true;
+  var q=QUIZ[quizIdx],pick=+b.dataset.opt;
+  Array.prototype.forEach.call($('quizOpts').children,function(x,i){
+    if(i===q.a)x.classList.add('right');else if(i===pick)x.classList.add('wrong');
+    x.disabled=true;
+  });
+  if(pick===q.a)quizScore++;
+  $('quizWhy').textContent=(pick===q.a?'Exactly right. ':'Not quite. ')+q.why;
+  $('quizNext').hidden=false;
+  $('quizNext').textContent=quizIdx===QUIZ.length-1?'See my score':'Next question';
+});
+$('quizNext').addEventListener('click',function(){quizIdx++;renderQuiz()});
+$('quizRestart').addEventListener('click',function(){quizIdx=0;quizScore=0;renderQuiz()});
+/* guides */
+function renderGuides(){
+  $('guideGrid').innerHTML=GUIDES.map(function(g){return '<details><summary>'+g.t+'</summary><p>'+g.b+'</p></details>'}).join('');
+}
+$('eraseAll').addEventListener('click',function(){
+  if(this.dataset.armed){localStorage.removeItem(KEY);state=seed();state.seen=true;save();renderAll();this.dataset.armed='';this.textContent='Erase everything';toast('Everything erased. Two sample trees are back on the bench.')}
+  else{this.dataset.armed='1';this.textContent='Tap again to erase everything';toast('This removes your trees, journal and checklist.')}
+});
+/* coach */
+var COACH=[
+{t:'Meet your bench',b:'Two sample trees are waiting below. The ring on each card shows how much of its watering rhythm is left — red means thirsty.'},
+{t:'Tools that do the maths',b:'Watering, soil and wire tools turn pot size and species into millilitres, litres and millimetres, so you can stop guessing.'},
+{t:'The season wheel',b:'Tap any month to see what it asks of your species — pruning, repotting, wiring and feeding each have their season.'}
+];
+var coachIdx=0;
+function showCoach(i){
+  coachIdx=i;
+  $('coachStep').textContent='Step '+(i+1)+' of 3';
+  $('coachTitle').textContent=COACH[i].t;
+  $('coachBody').textContent=COACH[i].b;
+  Array.prototype.forEach.call($('coachDots').children,function(d,j){d.classList.toggle('on',j<=i)});
+  $('coachNext').textContent=i===2?'Start tending':'Next';
+}
+function closeCoach(){ $('coach').classList.remove('show');state.seen=true;save() }
+$('coachNext').addEventListener('click',function(){if(coachIdx<2)showCoach(coachIdx+1);else closeCoach()});
+$('coachSkip').addEventListener('click',closeCoach);
+/* intro */
+function endIntro(){
+  var intro=$('intro');if(intro.classList.contains('gone'))return;
+  intro.classList.add('gone');
+  if(!state.seen)setTimeout(function(){$('coach').classList.add('show');showCoach(0)},450);
+}
+$('intro').addEventListener('click',endIntro);
+$('intro').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')endIntro()});
+/* init */
+function fillSpeciesSelects(){
+  ['tSpecies','wSpecies','seasonSpecies'].forEach(function(id){
+    var sel=$(id);sel.innerHTML='';
+    SPECIES.forEach(function(sp){var o=document.createElement('option');o.value=sp.id;o.textContent=sp.name;sel.appendChild(o)});
+  });
+}
+function renderAll(){renderBench();renderWater();renderMixChips();renderMix();renderSeason();renderSpecies();renderWire();renderWeek();renderJournal();renderQuiz();renderGuides()}
+load();
+fillSpeciesSelects();
+$('wSeason').value=seasonOf(today().getMonth());
+$('stMonth').textContent=seasonLabel(seasonOf(today().getMonth()));
+$('tWatered').value=iso(today());
+renderAll();
+var quick=state.seen;
+var fill=$('introFill');var start=Date.now();var dur=quick?900:3400;
+(function tick(){
+  var p=Math.min(1,(Date.now()-start)/dur);fill.style.width=(p*100)+'%';
+  if(p<1&&!$('intro').classList.contains('gone'))requestAnimationFrame(tick);
+  else if(p>=1)endIntro();
+})();
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:0.08});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+}else{document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')})}
+</script>
+</body>
+</html>
